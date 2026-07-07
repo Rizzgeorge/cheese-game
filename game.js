@@ -4,6 +4,9 @@ const gameState = {
     clickValue: 1,
     perSecond: 0,
     totalClicks: 0,
+    streak: 0,
+    bestStreak: 0,
+    lastClickTime: 0,
     upgrades: {},
     achievements: {}
 };
@@ -123,8 +126,18 @@ function setupEventListeners() {
 
 // Click cheese
 function clickCheese() {
+    const now = Date.now();
+    if (now - gameState.lastClickTime <= 2000) {
+        gameState.streak += 1;
+    } else {
+        gameState.streak = 1;
+    }
+
+    gameState.bestStreak = Math.max(gameState.bestStreak, gameState.streak);
+    gameState.lastClickTime = now;
     gameState.totalCheese += gameState.clickValue;
     gameState.totalClicks += 1;
+    spawnCheeseBurst();
     checkAchievements();
     updateDisplay();
 }
@@ -184,6 +197,7 @@ function updateDisplay() {
     document.getElementById('perSecond').textContent = formatNumber(gameState.perSecond);
     document.getElementById('totalClicks').textContent = formatNumber(gameState.totalClicks);
     document.getElementById('clickValue').textContent = formatNumber(gameState.clickValue);
+    document.getElementById('streakValue').textContent = formatNumber(gameState.streak);
 }
 
 // Render UI
@@ -247,6 +261,18 @@ function formatNumber(num) {
     if (num >= 1000000) return (num / 1000000).toFixed(2) + 'M';
     if (num >= 1000) return (num / 1000).toFixed(2) + 'K';
     return Math.floor(num).toString();
+}
+
+function spawnCheeseBurst() {
+    const button = document.getElementById('cheeseButton');
+    const burst = document.createElement('span');
+    burst.className = 'floating-cheese';
+    burst.textContent = '🧀';
+    burst.style.left = `${Math.random() * 100}%`;
+    burst.style.top = `${Math.random() * 60 + 20}%`;
+    button.appendChild(burst);
+
+    setTimeout(() => burst.remove(), 800);
 }
 
 // Show notification
@@ -326,6 +352,9 @@ function resetGame() {
         });
         gameState.totalCheese = 0;
         gameState.totalClicks = 0;
+        gameState.streak = 0;
+        gameState.bestStreak = 0;
+        gameState.lastClickTime = 0;
         gameState.clickValue = 1;
         gameState.perSecond = 0;
         updateClickValue();

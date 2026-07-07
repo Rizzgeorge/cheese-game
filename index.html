@@ -95,6 +95,15 @@
             font-size: 4em;
             transition: transform 0.1s;
             box-shadow: 0 8px 20px rgba(212, 165, 116, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .floating-cheese {
+            position: absolute;
+            font-size: 1.5rem;
+            pointer-events: none;
+            animation: floatUp 0.8s ease-out forwards;
         }
 
         .cheese-button:hover {
@@ -233,6 +242,17 @@
             background: linear-gradient(135deg, #ff8585 0%, #ff6b78 100%);
         }
 
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-70px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
         @media (max-width: 768px) {
             .main-section {
                 grid-template-columns: 1fr;
@@ -261,6 +281,10 @@
             <div class="stat-box">
                 <div class="stat-label">Total Clicks</div>
                 <div class="stat-value" id="totalClicks">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Cheese Streak</div>
+                <div class="stat-value" id="streakValue">0</div>
             </div>
         </div>
 
