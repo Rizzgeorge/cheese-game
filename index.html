@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheese Clicker - The Ultimate Cheese Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f4e4c1 0%, #ffd89b 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .game-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #d4a574;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe6cc 100%);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #d4a574;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #d4a574;
+        }
+
+        .main-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .clicker-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cheese-button {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: none;
+            background: radial-gradient(circle at 30% 30%, #ffeb99, #ffd700, #daa520);
+            cursor: pointer;
+            font-size: 4em;
+            transition: transform 0.1s;
+            box-shadow: 0 8px 20px rgba(212, 165, 116, 0.3);
+        }
+
+        .cheese-button:hover {
+            transform: scale(1.05);
+        }
+
+        .cheese-button:active {
+            transform: scale(0.95);
+        }
+
+        .click-value {
+            margin-top: 15px;
+            font-size: 1.2em;
+            color: #d4a574;
+            font-weight: bold;
+        }
+
+        .upgrades-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .upgrades-title {
+            font-size: 1.3em;
+            color: #d4a574;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .upgrade-button {
+            background: linear-gradient(135deg, #d4a574 0%, #c89968 100%);
+            color: white;
+            border: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: all 0.2s;
+            text-align: left;
+            box-shadow: 0 4px 10px rgba(212, 165, 116, 0.2);
+        }
+
+        .upgrade-button:hover:not(:disabled) {
+            background: linear-gradient(135deg, #e6b88a 0%, #daa976 100%);
+            transform: translateY(-2px);
+        }
+
+        .upgrade-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .upgrade-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .upgrade-name {
+            font-weight: bold;
+        }
+
+        .upgrade-cost {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        .upgrades-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .achievements {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe6cc 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .achievements-title {
+            font-size: 1.3em;
+            color: #d4a574;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 10px;
+        }
+
+        .achievement {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.5em;
+            border: 2px solid #d4a574;
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        .achievement.unlocked {
+            opacity: 1;
+            box-shadow: 0 4px 10px rgba(212, 165, 116, 0.3);
+        }
+
+        .achievement-tooltip {
+            font-size: 0.7em;
+            color: #888;
+            margin-top: 5px;
+            min-height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .reset-button {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95em;
+            margin-top: 20px;
+            width: 100%;
+            transition: all 0.2s;
+        }
+
+        .reset-button:hover {
+            background: linear-gradient(135deg, #ff8585 0%, #ff6b78 100%);
+        }
+
+        @media (max-width: 768px) {
+            .main-section {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>🧀 Cheese Clicker</h1>
+        <p class="subtitle">Click your way to cheese greatness!</p>
+
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-label">Total Cheese</div>
+                <div class="stat-value" id="totalCheese">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Per Second</div>
+                <div class="stat-value" id="perSecond">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Total Clicks</div>
+                <div class="stat-value" id="totalClicks">0</div>
+            </div>
+        </div>
+
+        <div class="main-section">
+            <div class="clicker-section">
+                <button class="cheese-button" id="cheeseButton">🧀</button>
+                <div class="click-value">+<span id="clickValue">1</span> per click</div>
+            </div>
+
+            <div class="upgrades-section">
+                <div class="upgrades-title">Upgrades</div>
+                <div class="upgrades-list" id="upgradesList"></div>
+            </div>
+        </div>
+
+        <div class="achievements">
+            <div class="achievements-title">🏆 Achievements</div>
+            <div class="achievements-grid" id="achievementsGrid"></div>
+        </div>
+
+        <button class="reset-button" id="resetButton">Reset Game</button>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
